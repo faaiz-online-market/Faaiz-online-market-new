@@ -835,6 +835,15 @@ card.onclick = () => {
       const desc=document.createElement('p');desc.textContent=p.description||'';
       const price=document.createElement('div');price.className='price';price.textContent=formatUSD(p.price);
       const btn=document.createElement('button');btn.className='order';btn.textContent='WhatsApp ka dalbo';btn.onclick=()=>orderProduct(p);
+      const cartBtn=document.createElement('button');
+cartBtn.textContent='➕ Cart-ka ku dar';
+cartBtn.style.background='#0878d1';
+cartBtn.style.color='white';
+cartBtn.style.marginTop='8px';
+cartBtn.onclick=(e)=>{
+  e.stopPropagation();
+  addToCart(p);
+};
       details.append(name,desc,price,btn);card.append(photo,details);list.appendChild(card);
     });
   }
