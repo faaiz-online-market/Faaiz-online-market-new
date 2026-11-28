@@ -777,6 +777,23 @@ border-radius:9px;font-weight:700;text-decoration:none">
       b.textContent=c; b.onclick=()=>{selected=c;renderCategories();renderProducts();}; cats.appendChild(b);
     });
   }
+  // CART DATA
+let cart = [];
+
+function addToCart(p){
+  const existing = cart.find(item => item.id === p.id);
+
+  if(existing){
+    existing.quantity++;
+  } else {
+    cart.push({...p, quantity: 1});
+  }
+
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cartCount').textContent = count;
+
+  alert('Alaabta Cart-ka waa lagu daray!');
+}
   function orderProduct(p){
     const msg=`Salaan FAA’IZ ONLINE MARKET. Waxaan rabaa inaan dalbado: ${p.name}. Qiime: ${p.price===null||p.price===undefined||p.price===''?'Faahfaahin iga sii':formatUSD(p.price)}. Fadlan faahfaahin i sii.`;
     window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
