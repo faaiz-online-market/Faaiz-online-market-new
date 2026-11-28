@@ -844,7 +844,9 @@ cartBtn.onclick=(e)=>{
   e.stopPropagation();
   addToCart(p);
 };
-      details.append(name,desc,price,btn,cartBtn);;
+      details.append(name,desc,price,btn,cartBtn);
+card.append(photo,details);
+list.appendChild(card);
     });
   }
   // CLOSE PRODUCT DETAILS POPUP
