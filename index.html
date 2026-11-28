@@ -777,22 +777,96 @@ border-radius:9px;font-weight:700;text-decoration:none">
       b.textContent=c; b.onclick=()=>{selected=c;renderCategories();renderProducts();}; cats.appendChild(b);
     });
   }
+  
   // CART DATA
-let cart = [];
+  let cart = [];
 
-function addToCart(p){
-  const existing = cart.find(item => item.id === p.id);
+  function renderCart(){
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
 
-  if(existing){
-    existing.quantity++;
-  } else {
-    cart.push({...p, quantity: 1});
+    cartItems.innerHTML = '';
+
+    if(cart.length === 0){
+      cartItems.innerHTML = '<p>Cart-kaagu weli waa madhan yahay.</p>';
+      cartTotal.textContent = 'Wadarta: $0.00';
+      document.getElementById('cartCount').textContent = '0';
+      return;
+    }
+
+    let total = 0;
+    let hasUnknownPrice = false;
+    let count = 0;
+
+    cart.forEach((item, index) => {
+      count += item.quantity;
+
+      const price = Number(item.price);
+      if(item.price === null || item.price === '' || !Number.isFinite(price)){
+        hasUnknownPrice = true;
+      } else {
+        total += price * item.quantity;
+      }
+
+      const row = document.createElement('div');
+      row.style.cssText = 'padding:12px 0;border-bottom:1px solid #ddd';
+
+      const name = document.createElement('strong');
+      name.textContent = item.name;
+
+      const info = document.createElement('p');
+      info.textContent =
+        (Number.isFinite(price) && item.price !== null && item.price !== '')
+        ? formatUSD(price) + ' × ' + item.quantity
+        : 'Qiimaha nala soo xidhiidh';
+
+      const minus = document.createElement('button');
+      minus.textContent = '−';
+      minus.onclick = () => {
+        item.quantity--;
+        if(item.quantity <= 0) cart.splice(index, 1);
+        renderCart();
+      };
+
+      const plus = document.createElement('button');
+      plus.textContent = '+';
+      plus.onclick = () => {
+        item.quantity++;
+        renderCart();
+      };
+
+      const remove = document.createElement('button');
+      remove.textContent = 'Ka saar';
+      remove.style.background = '#ddd';
+      remove.onclick = () => {
+        cart.splice(index, 1);
+        renderCart();
+      };
+
+      row.append(name, info, minus, plus, remove);
+      cartItems.appendChild(row);
+    });
+
+    document.getElementById('cartCount').textContent = count;
+
+    cartTotal.textContent = hasUnknownPrice
+      ? 'Wadarta: ' + formatUSD(total) + ' (qiimaha qaar lama hayo)'
+      : 'Wadarta: ' + formatUSD(total);
   }
 
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-  document.getElementById('cartCount').textContent = count;
+  function addToCart(p){
+    const existing = cart.find(item => item.id === p.id);
 
-  alert('Alaabta Cart-ka waa lagu daray!');
+    if(existing){
+      existing.quantity++;
+    } else {
+      cart.push({...p, quantity: 1});
+    }
+
+    renderCart();
+    alert('Alaabta Cart-ka waa lagu daray!');
+  }
+
 }
   function orderProduct(p){
     const msg=`Salaan FAA’IZ ONLINE MARKET. Waxaan rabaa inaan dalbado: ${p.name}. Qiime: ${p.price===null||p.price===undefined||p.price===''?'Faahfaahin iga sii':formatUSD(p.price)}. Fadlan faahfaahin i sii.`;
