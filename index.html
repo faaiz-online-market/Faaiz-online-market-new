@@ -976,7 +976,18 @@ document.getElementById('refreshSellerApplications').onclick =
 }
 
   }
+  // CART OPEN AND CLOSE
+const cartModal = document.getElementById('cartModal');
+
+document.getElementById('cartOpen').onclick = () => {
+  cartModal.style.display = 'block';
+};
+
+document.getElementById('cartClose').onclick = () => {
+  cartModal.style.display = 'none';
+};
   document.getElementById('adminOpen').onclick=()=>{adminPanel.style.display='block';adminPanel.scrollIntoView({behavior:'smooth'});};
+  
   document.getElementById('adminClose').onclick=()=>{adminPanel.style.display='none';};
   document.getElementById('adminLoginBtn').onclick=async()=>{
     if(!configured){showMessage('Marka hore database-ka ku xidh config.js.',true);return;}
