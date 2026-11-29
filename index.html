@@ -737,6 +737,31 @@ border-radius:9px;font-weight:700;text-decoration:none">
   </div>
 </div>
 <!-- END CART MODAL -->
+  <!-- CHECKOUT MODAL -->
+<div id="checkoutModal" style="display:none;position:fixed;inset:0;background:#0009;z-index:10000;padding:20px;overflow:auto">
+  <div style="background:white;max-width:500px;margin:40px auto;padding:20px;border-radius:15px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="color:#0878d1">Xogta Dalabka</h2>
+      <button id="checkoutClose" type="button" style="background:#ddd">X</button>
+    </div>
+
+    <form id="checkoutForm">
+      <label>Magacaaga</label>
+      <input id="customerName" type="text" required placeholder="Magaca oo buuxa" style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Telefoonkaaga</label>
+      <input id="customerPhone" type="tel" required placeholder="Tusaale: 063xxxxxxx" style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Cinwaanka laguu keenayo</label>
+      <textarea id="deliveryAddress" required placeholder="Geli goobta laguu keenayo" style="width:100%;padding:12px;margin:8px 0 15px"></textarea>
+
+      <button type="submit" style="width:100%;background:#0878d1;color:white;padding:14px">
+        Xaqiiji Dalabka
+      </button>
+    </form>
+  </div>
+</div>
+<!-- END CHECKOUT MODAL -->
 <footer>
   <strong>FAA’IZ ONLINE MARKET</strong><br>
   Dalab iyo su’aalo: <a href="https://wa.me/252634959912">WhatsApp 0634959912</a><br><br>
