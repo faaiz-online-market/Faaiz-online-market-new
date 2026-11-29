@@ -881,6 +881,20 @@ border-radius:9px;font-weight:700;text-decoration:none">
       ? 'Wadarta: ' + formatUSD(total) + ' (qiimaha qaar lama hayo)'
       : 'Wadarta: ' + formatUSD(total);
   }
+  // CHECKOUT BUTTON CONNECTION
+document.getElementById('checkoutOpen').onclick = () => {
+  if (cart.length === 0) {
+    alert('Fadlan marka hore alaab ku dar Cart-ka.');
+    return;
+  }
+
+  document.getElementById('cartModal').style.display = 'none';
+  document.getElementById('checkoutModal').style.display = 'block';
+};
+
+document.getElementById('checkoutClose').onclick = () => {
+  document.getElementById('checkoutModal').style.display = 'none';
+};
 
   function addToCart(p){
     const existing = cart.find(item => item.id === p.id);
