@@ -1157,6 +1157,66 @@ document.getElementById('refreshSellerApplications').onclick =
       const del=document.createElement('button');del.textContent='Tirtir';del.style.background='#ddd';del.onclick=async()=>{if(!confirm('Ma hubtaa inaad tirtirayso '+p.name+'?'))return;const {error}=await supabase.from('products').delete().eq('id',p.id);if(error)alert(error.message);else await loadProducts();};
       actions.append(edit,del);row.append(info,actions);adminList.append(row);
     });
+    // ADMIN ORDERS
+async function loadAdminOrders() {
+  const list = document.getElementById('adminOrdersList');
+  if (!isAdmin) return;
+
+  list.textContent = 'Dalabyada waa la soo gelinayaa...';
+
+  const { data, error } = await supabase
+    .from('orders')
+    .select('id, order_number, customer_name, customer_phone, delivery_address, subtotal, delivery_fee, total, status, created_at, order_items(product_name, quantity, unit_price)')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    list.textContent = 'Dalabyada lama soo qaadi karin: ' + error.message;
+    return;
+  }
+
+  list.innerHTML = '';
+
+  if (!data || data.length === 0) {
+    list.textContent = 'Weli dalab ma jiro.';
+    return;
+  }
+
+  data.forEach(order => {
+    const card = document.createElement('div');
+    card.style.cssText = 'border:1px solid #ddd;border-radius:10px;padding:12px;margin:12px 0';
+
+    const heading = document.createElement('h4');
+    heading.textContent = 'Dalab #' + order.order_number;
+
+    const customer = document.createElement('p');
+    customer.textContent = 'Macmiil: ' + order.customer_name +
+      ' | Tel: ' + order.customer_phone;
+
+    const address = document.createElement('p');
+    address.textContent = 'Cinwaan: ' + order.delivery_address;
+
+    const items = document.createElement('div');
+    (order.order_items || []).forEach(item => {
+      const line = document.createElement('p');
+      line.textContent = item.product_name + ' × ' +
+        item.quantity + ' = $' +
+        (Number(item.unit_price) * Number(item.quantity)).toFixed(2);
+      items.append(line);
+    });
+
+    const total = document.createElement('strong');
+    total.textContent = 'Wadarta: $' + Number(order.total).toFixed(2);
+
+    const status = document.createElement('p');
+    status.textContent = 'Xaaladda: ' + order.status;
+
+    card.append(heading, customer, address, items, total, status);
+    list.append(card);
+  });
+}
+
+document.getElementById('refreshOrdersBtn').onclick = loadAdminOrders;
+    
   }async function updateAdminState(){
   const {data:{user}, error} = await supabase.auth.getUser();
 
