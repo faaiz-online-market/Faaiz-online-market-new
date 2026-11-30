@@ -1230,10 +1230,57 @@ async function loadAdminOrders() {
     total.textContent = 'Wadarta: $' + Number(order.total).toFixed(2);
 
     const status = document.createElement('p');
-    status.textContent = 'Xaaladda: ' + order.status;
+status.textContent = 'Xaaladda: ' + order.status;
 
-    card.append(heading, customer, address, items, total, status);
-    list.append(card);
+const statusSelect = document.createElement('select');
+
+const statusOptions = [
+  { value: 'pending', label: 'Pending - Dalab cusub' },
+  { value: 'accepted', label: 'Accepted - La aqbalay' },
+  { value: 'preparing', label: 'Preparing - Waa la diyaarinayaa' },
+  { value: 'delivered', label: 'Delivered - Waa la gaadhsiiyey' },
+  { value: 'cancelled', label: 'Cancelled - Waa la joojiyey' }
+];
+
+statusOptions.forEach(option => {
+  const opt = document.createElement('option');
+  opt.value = option.value;
+  opt.textContent = option.label;
+  statusSelect.append(opt);
+});
+
+statusSelect.value = order.status;
+
+const saveStatusBtn = document.createElement('button');
+saveStatusBtn.textContent = 'Kaydi xaaladda';
+
+saveStatusBtn.onclick = async () => {
+  saveStatusBtn.disabled = true;
+  saveStatusBtn.textContent = 'Waa la kaydinayaa...';
+
+  const { error } = await supabase
+    .from('orders')
+    .update({ status: statusSelect.value })
+    .eq('id', order.id);
+
+  if (error) {
+    alert('Khalad: ' + error.message);
+    saveStatusBtn.disabled = false;
+    saveStatusBtn.textContent = 'Kaydi xaaladda';
+    return;
+  }
+
+  order.status = statusSelect.value;
+  status.textContent = 'Xaaladda: ' + order.status;
+
+  saveStatusBtn.disabled = false;
+  saveStatusBtn.textContent = 'Waa la kaydiyey';
+};
+
+card.append(
+  heading, customer, address, items, total,
+  status, statusSelect, saveStatusBtn
+);
   });
 }
 document.getElementById('refreshOrdersBtn').onclick = loadAdminOrders;
