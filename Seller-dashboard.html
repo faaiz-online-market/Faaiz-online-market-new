@@ -228,6 +228,7 @@ async function loadSeller() {
   if (!approved) message('dashboardMessage', 'Codsigaagu weli lama ansixin. Marka maamulka ku ansixiyo ayaad alaab ku dari kartaa.');
   else message('dashboardMessage', '', false);
   await loadProducts();
+  await loadSellerOrders();
 }
 
 async function loadProducts() {
