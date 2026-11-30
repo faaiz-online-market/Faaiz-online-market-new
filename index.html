@@ -1159,7 +1159,16 @@ document.getElementById('refreshSellerApplications').onclick =
       const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee';
       const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=p.name;const small=document.createElement('small');small.textContent=(p.category||'')+' · '+(p.price===null||p.price===undefined?'':formatUSD(p.price));info.append(strong,document.createElement('br'),small);
       const actions=document.createElement('div');const edit=document.createElement('button');edit.textContent='Wax ka beddel';edit.style.marginRight='5px';
-      edit.onclick=()=>{editingId=p.id;document.getElementById('pName').value=p.name;document.getElementById('pCategory').value=p.category||'Electronics';document.getElementById('pPrice').value=(p.price===null||p.price===undefined?'':p.price);document.getElementById('pDescription').value=p.description||'';document.getElementById('saveProduct').textContent='Update Product';productForm.scrollIntoView({behavior:'smooth'});};
+      edit.onclick=()=>{
+  editingId=p.id;
+  document.getElementById('pName').value=p.name;
+  document.getElementById('pCategory').value=p.category||'Electronics';
+  document.getElementById('pPrice').value=(p.price===null||p.price===undefined?'':p.price);
+  document.getElementById('pCommission').value=p.commission_rate||7;
+  document.getElementById('pDescription').value=p.description||'';
+  document.getElementById('saveProduct').textContent='Update Product';
+  productForm.scrollIntoView({behavior:'smooth'});
+};
       const del=document.createElement('button');del.textContent='Tirtir';del.style.background='#ddd';del.onclick=async()=>{if(!confirm('Ma hubtaa inaad tirtirayso '+p.name+'?'))return;const {error}=await supabase.from('products').delete().eq('id',p.id);if(error)alert(error.message);else await loadProducts();};
       actions.append(edit,del);row.append(info,actions);adminList.append(row);
     });
