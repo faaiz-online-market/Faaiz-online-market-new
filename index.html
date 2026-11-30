@@ -1349,11 +1349,12 @@ document.getElementById('cartClose').onclick = () => {
 
     const rawPrice = document.getElementById('pPrice').value.trim();
     const item = {
-      name: document.getElementById('pName').value.trim(),
-      category: document.getElementById('pCategory').value.trim(),
-      price: rawPrice === '' ? null : Number(rawPrice),
-      description: document.getElementById('pDescription').value.trim()
-    };
+  name: document.getElementById('pName').value.trim(),
+  category: document.getElementById('pCategory').value.trim(),
+  price: rawPrice === '' ? null : Number(rawPrice),
+  commission_rate: Number(document.getElementById('pCommission').value),
+  description: document.getElementById('pDescription').value.trim()
+};
 
     if (item.price !== null && (!Number.isFinite(item.price) || item.price < 0)) {
       alert('Qiime sax ah geli.');
