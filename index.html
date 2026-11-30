@@ -1377,7 +1377,10 @@ document.getElementById('cartClose').onclick = () => {
     if (editingId) {
       result = await supabase.from('products').update(item).eq('id', editingId).select();
     } else {
-      result = await supabase.from('products').insert(item).select();
+      result = await supabase.from('products').insert({
+  ...item,
+  seller_id: '8cf05716-9508-4262-b38c-f961186179bb'
+}).select();
     }
 
     if (result.error) {
