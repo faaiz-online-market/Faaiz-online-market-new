@@ -252,6 +252,7 @@ async function loadSeller() {
   else message('dashboardMessage', '', false);
   await loadProducts();
   await loadSellerOrders();
+  await loadSellerPayouts();
 }
 
 async function loadProducts() {
