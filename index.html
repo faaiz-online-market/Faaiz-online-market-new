@@ -1235,9 +1235,18 @@ async function loadAdminOrders() {
     const items = document.createElement('div');
     (itemsByOrder[order.id] || []).forEach(item => {
       const line = document.createElement('p');
-      line.textContent = item.product_name + ' × ' +
-        item.quantity + ' = $' +
-        (Number(item.unit_price) * Number(item.quantity)).toFixed(2);
+            const gross = Number(item.unit_price) * Number(item.quantity);
+      const commission = Number(item.commission_amount || 0);
+
+      if (item.commission_rate == null || item.commission_amount == null) {
+        line.textContent = item.product_name + ' × ' + item.quantity +
+          ' = $' + gross.toFixed(2) + ' | Komishan: lama diiwaangelin';
+      } else {
+        line.textContent = item.product_name + ' × ' + item.quantity +
+          ' = $' + gross.toFixed(2) +
+          ' | Komishan ' + item.commission_rate + '%: $' + commission.toFixed(2) +
+          ' | Iibiyaha: $' + (gross - commission).toFixed(2);
+      }
       items.append(line);
     });
 
