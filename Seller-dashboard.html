@@ -312,6 +312,11 @@ async function loadProducts() {
         <p><strong>Alaabta:</strong> ${escapeHTML(item.product_name || 'Alaab')}</p>
         <p><strong>Tirada:</strong> ${escapeHTML(item.quantity)}</p>
         <p><strong>Qiimaha halkii:</strong> ${escapeHTML(item.unit_price)} USD</p>
+                <p><strong>Wadarta iibka:</strong> ${(Number(item.unit_price) * Number(item.quantity)).toFixed(2)} USD</p>
+        ${item.commission_rate == null || item.commission_amount == null
+          ? '<p><strong>Komishan:</strong> Dalabkan hore komishankiisa lama diiwaangelin.</p>'
+          : `<p><strong>Komishanka FAA’IZ (${item.commission_rate}%):</strong> ${Number(item.commission_amount).toFixed(2)} USD</p>
+             <p><strong>Lacagta kuu hadhaysa:</strong> ${(Number(item.unit_price) * Number(item.quantity) - Number(item.commission_amount)).toFixed(2)} USD</p>`}
         <hr>
         <p><strong>Macmiilka:</strong> ${escapeHTML(order.customer_name || '')}</p>
         <p><strong>Telefoon:</strong> ${escapeHTML(order.customer_phone || '')}</p>
