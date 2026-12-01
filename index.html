@@ -976,9 +976,9 @@ document.getElementById('checkoutForm').addEventListener('submit', async (event)
 
 
   function orderProduct(p){
-    const msg=`Salaan FAA’IZ ONLINE MARKET. Waxaan rabaa inaan dalbado: ${p.name}. Qiime: ${p.price===null||p.price===undefined||p.price===''?'Faahfaahin iga sii':formatUSD(p.price)}. Fadlan faahfaahin i sii.`;
-    window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
-  }
+  const msg=`Salaan FAA’IZ ONLINE MARKET. Waxaan rabaa inaan wax ka ogaado alaabta: ${p.name}. Qiimaheedu waa ${p.price===null||p.price===undefined||p.price===''?'Fadlan qiimaha ii sheeg':formatUSD(p.price)}. Fadlan faahfaahin dheeraad ah i sii.`;
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+}
   function renderProducts(){
     const q=search.value.trim().toLowerCase();const filtered=products.filter(p=>(selected==='Dhammaan'||p.category===selected)&&((p.name||'').toLowerCase().includes(q)||(p.description||'').toLowerCase().includes(q)));
     document.getElementById('count').textContent=filtered.length+' alaab'; list.innerHTML='';
