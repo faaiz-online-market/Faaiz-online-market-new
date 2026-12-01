@@ -1208,6 +1208,27 @@ async function loadAdminOrders() {
     list.textContent = 'Alaabta dalabyada lama soo qaadi karin: ' + itemsError.message;
     return;
   }
+    const totalCommission = (orderItems || []).reduce((sum, item) =>
+    sum + Number(item.commission_amount || 0), 0
+  );
+
+  const deliveredCommission = (orderItems || []).reduce((sum, item) => {
+    const parentOrder = orders.find(order => order.id === item.order_id);
+    return sum + (parentOrder?.status === 'delivered'
+      ? Number(item.commission_amount || 0) : 0);
+  }, 0);
+
+  const commissionSummary = document.createElement('div');
+  commissionSummary.style.cssText =
+    'background:#eaf4ff;border:1px solid #cfe3fa;border-radius:10px;padding:14px;margin:12px 0';
+
+  commissionSummary.innerHTML =
+    '<strong>Wadarta komishanka la diiwaangeliyey: $' +
+    totalCommission.toFixed(2) +
+    '</strong><br>Komishanka dalabyada la gaadhsiiyey: $' +
+    deliveredCommission.toFixed(2);
+
+  list.append(commissionSummary);
 
   const itemsByOrder = {};
 
