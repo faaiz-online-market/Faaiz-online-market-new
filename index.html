@@ -1643,8 +1643,15 @@ async function loadAdminOrders() {
       saveStatusBtn.textContent = 'Waa la kaydiyey';
     };
 
-    card.append(total, status, statusSelect, saveStatusBtn);
-    list.append(card);
+    card.append(
+  heading,
+  customer,
+  address,
+  total,
+  status,
+  statusSelect,
+  saveStatusBtn
+);
   });
 }
 
