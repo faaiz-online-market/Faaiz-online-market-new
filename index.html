@@ -1519,57 +1519,242 @@ status.textContent = 'Xaaladda: ' + order.status;
 const statusSelect = document.createElement('select');
 
 const statusOptions = [
-  { value: 'pending', label: 'Pending - Dalab cusub' },
-  { value: 'accepted', label: 'Accepted - La aqbalay' },
-  { value: 'preparing', label: 'Preparing - Waa la diyaarinayaa' },
-  { value: 'delivered', label: 'Delivered - Waa la gaadhsiiyey' },
-  { value: 'cancelled', label: 'Cancelled - Waa la joojiyey' }
-];
 
-statusOptions.forEach(option => {
-  const opt = document.createElement('option');
-  opt.value = option.value;
-  opt.textContent = option.label;
-  statusSelect.append(opt);
-});
+async function loadAdminOrders() {
+  const list = document.getElementById('adminOrdersList');
+  if (!isAdmin) return;
 
-statusSelect.value = order.status;
+  list.textContent = 'Dalabyada waa la soo gelinayaa...';
 
-const saveStatusBtn = document.createElement('button');
-saveStatusBtn.textContent = 'Kaydi xaaladda';
-
-saveStatusBtn.onclick = async () => {
-  saveStatusBtn.disabled = true;
-  saveStatusBtn.textContent = 'Waa la kaydinayaa...';
-
-  const { error } = await supabase
+  const { data: orders, error } = await supabase
     .from('orders')
-    .update({ status: statusSelect.value })
-    .eq('id', order.id);
+    .select('id, order_number, customer_name, customer_phone, delivery_address, subtotal, delivery_fee, total, status, created_at')
+    .order('created_at', { ascending: false });
 
   if (error) {
-    alert('Khalad: ' + error.message);
-    saveStatusBtn.disabled = false;
-    saveStatusBtn.textContent = 'Kaydi xaaladda';
+    list.textContent = 'Dalabyada lama soo qaadi karin: ' + error.message;
     return;
   }
 
-  order.status = statusSelect.value;
-  status.textContent = 'Xaaladda: ' + order.status;
+  list.innerHTML = '';
 
-  saveStatusBtn.disabled = false;
-  saveStatusBtn.textContent = 'Waa la kaydiyey';
-};
+  if (!orders || orders.length === 0) {
+    list.textContent = 'Weli dalab ma jiro.';
+    return;
+  }
 
-card.append(
-  heading, customer, address, items, total,
-  status, statusSelect, saveStatusBtn
-);
+  const orderIds = orders.map(o => o.id);
+
+  const { data: orderItems, error: itemsError } = await supabase
+    .from('order_items')
+    .select('order_id, seller_id, product_name, quantity, unit_price, commission_rate, commission_amount')
+    .in('order_id', orderIds);
+
+  if (itemsError) {
+    list.textContent = 'Alaabta lama soo qaadi karin: ' + itemsError.message;
+    return;
+  }
+
+  const sellerIds = [...new Set(
+    (orderItems || []).map(i => i.seller_id).filter(Boolean)
+  )];
+
+  const { data: sellers, error: sellersError } = await supabase
+    .from('sellers')
+    .select('id, store_name, owner_name')
+    .in('id', sellerIds);
+
+  if (sellersError) {
+    list.textContent = 'Dukaamada lama soo qaadi karin: ' + sellersError.message;
+    return;
+  }
+
+  const sellerMap = {};
+  (sellers || []).forEach(s => {
+    sellerMap[s.id] = s;
+  });
+
+  const totalCommission = (orderItems || []).reduce(
+    (sum, i) => sum + Number(i.commission_amount || 0), 0
+  );
+
+  const deliveredCommission = (orderItems || []).reduce((sum, i) => {
+    const order = orders.find(o => o.id === i.order_id);
+    return sum + (order?.status === 'delivered'
+      ? Number(i.commission_amount || 0) : 0);
+  }, 0);
+
+  const summary = document.createElement('div');
+  summary.style.cssText =
+    'background:#eaf4ff;border:1px solid #cfe3fa;border-radius:10px;padding:14px;margin:12px 0';
+
+  summary.innerHTML =
+    '<strong>Komishanka la diiwaangeliyey: $' +
+    totalCommission.toFixed(2) +
+    '</strong><br>Komishanka dalabyada la gaadhsiiyey: $' +
+    deliveredCommission.toFixed(2);
+
+  list.append(summary);
+
+  orders.forEach(order => {
+    const card = document.createElement('div');
+    card.style.cssText =
+      'border:1px solid #ddd;border-radius:12px;padding:14px;margin:14px 0';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'Dalab #' + order.order_number;
+
+    const customer = document.createElement('p');
+    customer.textContent =
+      'Macmiil: ' + order.customer_name +
+      ' | Tel: ' + order.customer_phone;
+
+    const address = document.createElement('p');
+    address.textContent = 'Cinwaan: ' + order.delivery_address;
+
+    const orderItemsList = (orderItems || []).filter(
+      i => i.order_id === order.id
+    );
+
+    const itemsBySeller = {};
+
+    orderItemsList.forEach(item => {
+      const key = item.seller_id || 'unknown';
+
+      if (!itemsBySeller[key]) {
+        itemsBySeller[key] = [];
+      }
+
+      itemsBySeller[key].push(item);
+    });
+
+    Object.keys(itemsBySeller).forEach(sellerId => {
+      const sellerItems = itemsBySeller[sellerId];
+      const seller = sellerMap[sellerId];
+
+      const section = document.createElement('div');
+      section.style.cssText =
+        'background:#f8fafc;border:1px solid #dce3eb;border-radius:10px;padding:12px;margin:12px 0';
+
+      const storeTitle = document.createElement('h4');
+      storeTitle.textContent = seller
+        ? '🏪 Dukaan: ' + seller.store_name
+        : '🏪 Dukaan: Lama helin';
+
+      const owner = document.createElement('p');
+      owner.textContent = seller
+        ? 'Milkiile: ' + (seller.owner_name || 'Lama hayo')
+        : 'Seller ID: ' + sellerId;
+
+      section.append(storeTitle, owner);
+
+      let grossTotal = 0;
+      let commissionTotal = 0;
+      let missingCommission = false;
+
+      sellerItems.forEach(item => {
+        const gross = Number(item.unit_price) * Number(item.quantity);
+        grossTotal += gross;
+
+        const line = document.createElement('p');
+
+        if (item.commission_rate == null ||
+            item.commission_amount == null) {
+          missingCommission = true;
+          line.textContent =
+            item.product_name + ' × ' + item.quantity +
+            ' = $' + gross.toFixed(2) +
+            ' | Komishan lama diiwaangelin';
+        } else {
+          const commission = Number(item.commission_amount);
+          commissionTotal += commission;
+
+          line.textContent =
+            item.product_name + ' × ' + item.quantity +
+            ' = $' + gross.toFixed(2) +
+            ' | Komishan ' + item.commission_rate +
+            '%: $' + commission.toFixed(2) +
+            ' | Seller: $' + (gross - commission).toFixed(2);
+        }
+
+        section.append(line);
+      });
+
+      const grossLine = document.createElement('p');
+      grossLine.textContent =
+        'Wadarta iibka dukaanka: $' + grossTotal.toFixed(2);
+
+      const commissionLine = document.createElement('p');
+      commissionLine.textContent =
+        'Komishanka FAA’IZ: $' + commissionTotal.toFixed(2);
+
+      const netLine = document.createElement('strong');
+      netLine.textContent = missingCommission
+        ? 'Lacagta seller-ka: lama xaqiijin (komishan hore maqan)'
+        : 'Lacagta seller-ka: $' +
+          (grossTotal - commissionTotal).toFixed(2);
+
+      section.append(grossLine, commissionLine, netLine);
+      card.append(section);
+    });
+
+    const total = document.createElement('strong');
+    total.textContent =
+      'Wadarta guud ee dalabka: $' + Number(order.total).toFixed(2);
+
+    const status = document.createElement('p');
+    status.textContent = 'Xaaladda: ' + order.status;
+
+    const statusSelect = document.createElement('select');
+
+    const statusOptions = [
+      { value: 'pending', label: 'Pending - Dalab cusub' },
+      { value: 'accepted', label: 'Accepted - La aqbalay' },
+      { value: 'preparing', label: 'Preparing - Waa la diyaarinayaa' },
+      { value: 'delivered', label: 'Delivered - Waa la gaadhsiiyey' },
+      { value: 'cancelled', label: 'Cancelled - Waa la joojiyey' }
+    ];
+
+    statusOptions.forEach(option => {
+      const opt = document.createElement('option');
+      opt.value = option.value;
+      opt.textContent = option.label;
+      statusSelect.append(opt);
+    });
+
+    statusSelect.value = order.status;
+
+    const saveStatusBtn = document.createElement('button');
+    saveStatusBtn.textContent = 'Kaydi xaaladda';
+
+    saveStatusBtn.onclick = async () => {
+      saveStatusBtn.disabled = true;
+
+      const { error } = await supabase
+        .from('orders')
+        .update({ status: statusSelect.value })
+        .eq('id', order.id);
+
+      if (error) {
+        alert('Khalad: ' + error.message);
+        saveStatusBtn.disabled = false;
+        return;
+      }
+
+      order.status = statusSelect.value;
+      status.textContent = 'Xaaladda: ' + order.status;
+
+      saveStatusBtn.disabled = false;
+      saveStatusBtn.textContent = 'Waa la kaydiyey';
+    };
+
+    card.append(total, status, statusSelect, saveStatusBtn);
     list.append(card);
   });
 }
+
 document.getElementById('refreshOrdersBtn').onclick = loadAdminOrders;
-    
+
   }async function updateAdminState(){
   const {data:{user}, error} = await supabase.auth.getUser();
 
