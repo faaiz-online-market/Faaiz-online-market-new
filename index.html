@@ -621,39 +621,81 @@ document.getElementById('productModal').onclick = (event) => {
     height: 220px;
   }
 }
-    /* FAA'IZ ADMIN ORDERS DESIGN */
-#adminOrdersList > div {
-  background: #ffffff;
-  border: 1px solid #dce7f3 !important;
-  border-radius: 16px !important;
-  padding: 18px !important;
-  margin: 18px 0 !important;
-  box-shadow: 0 5px 18px rgba(16, 43, 80, 0.08);
+    
+/* FAA'IZ ADMIN ORDERS - MODERN DESIGN */
+
+#adminOrdersList {
+  margin-top: 18px;
 }
 
-#adminOrdersList h3 {
-  color: #0878d1;
-  font-size: 20px;
-  margin: 0 0 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e5edf7;
+#adminOrdersList > div:first-child {
+  background: #eaf4ff !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+  margin-bottom: 22px !important;
+  color: #174477;
+  line-height: 1.8;
+}
+
+#adminOrdersList > div:not(:first-child) {
+  background: #ffffff !important;
+  border: 1px solid #dbe5f0 !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+  margin: 22px 0 !important;
+  box-shadow: 0 6px 22px rgba(15,  forty, 80, 0.08);
+}
+
+#adminOrdersList > div:not(:first-child) > h3 {
+  background: #0878d1;
+  color: white;
+  padding: 14px 16px;
+  margin: -18px -18px 18px;
+  border-radius: 17px 17px 0 0;
+  font-size: 19px;
 }
 
 #adminOrdersList p {
   color: #334155;
-  line-height: 1.6;
+  line-height: 1.7;
+  margin: 9px 0;
 }
 
-#adminOrdersList button,
-#adminOrdersList select {
+#adminOrdersList h4 {
+  color: #075da8;
+  font-size: 16px;
+  margin: 4px 0 10px;
+}
+
+#adminOrdersList section,
+#adminOrdersList > div:not(:first-child) > div {
+  border-radius: 12px;
+}
+
+#adminOrdersList strong {
+  display: inline-block;
+  color: #087443;
+  margin: 10px 0;
+}
+
+#adminOrdersList button {
+  background: #0878d1;
+  color: white;
+  border: 0;
   border-radius: 9px;
-  padding: 10px;
-  margin: 5px 4px 5px 0;
+  padding: 11px 16px;
+  margin: 8px 5px 5px 0;
+  font-weight: 600;
 }
 
 #adminOrdersList select {
-  border: 1px solid #cbd5e1;
   background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 11px;
+  margin: 8px 5px 5px 0;
+  max-width: 100%;
 }
 
   </style>
