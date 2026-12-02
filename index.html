@@ -1078,7 +1078,7 @@ document.getElementById('productModal').onclick = (event) => {
     document.getElementById('productModal').style.display = 'none';
   }
 };
-  // ADMIN PAYOUT MANAGEMENT
+// ADMIN PAYOUT MANAGEMENT
 async function loadAdminPayouts() {
   if (!isAdmin) return;
 
@@ -1087,7 +1087,7 @@ async function loadAdminPayouts() {
 
   const { data: sellers, error: sellersError } = await supabase
     .from('sellers')
-    .select('id, store_name, owner_name, status')
+    .select('id, store_name, owner_name')
     .eq('status', 'approved');
 
   if (sellersError) {
@@ -1115,7 +1115,7 @@ async function loadAdminPayouts() {
 
   const { data: payouts, error: payoutsError } = await supabase
     .from('seller_payouts')
-    .select('seller_id, amount, status');
+    .select('id, seller_id, amount, status, payment_reference');
 
   if (payoutsError) {
     list.textContent = 'Khalad lacag-bixinta: ' + payoutsError.message;
@@ -1124,10 +1124,10 @@ async function loadAdminPayouts() {
 
   list.replaceChildren();
 
-  sellers.forEach(seller => {
+  (sellers || []).forEach(seller => {
     const delivered = (items || []).filter(item =>
       item.seller_id === seller.id &&
-      orders.some(order =>
+      (orders || []).some(order =>
         order.id === item.order_id && order.status === 'delivered'
       ) &&
       item.commission_amount != null
@@ -1138,11 +1138,15 @@ async function loadAdminPayouts() {
       - Number(item.commission_amount), 0
     );
 
-    const alreadyPaid = (payouts || [])
-      .filter(p => p.seller_id === seller.id)
-      .reduce((sum, p) => sum + Number(p.amount), 0);
+    const sellerPayouts = (payouts || []).filter(
+      p => p.seller_id === seller.id
+    );
 
-    const due = Math.max(0, earned - alreadyPaid);
+    const reserved = sellerPayouts.reduce(
+      (sum, p) => sum + Number(p.amount), 0
+    );
+
+    const due = Math.max(0, earned - reserved);
 
     const card = document.createElement('div');
     card.style.cssText =
@@ -1151,15 +1155,120 @@ async function loadAdminPayouts() {
     const title = document.createElement('h4');
     title.textContent = seller.store_name || seller.owner_name || 'Dukaan';
 
-    const amount = document.createElement('p');
-    amount.textContent =
+    const info = document.createElement('p');
+    info.textContent =
       'Lacagta la kasbaday: $' + earned.toFixed(2) +
-      ' | Hore loo diiwaangeliyey: $' + alreadyPaid.toFixed(2);
+      ' | Sugaysa + la bixiyey: $' + reserved.toFixed(2);
 
     const balance = document.createElement('strong');
-    balance.textContent = 'Lacagta weli lagu leeyahay: $' + due.toFixed(2);
+    balance.textContent =
+      'Lacagta weli lagu leeyahay: $' + due.toFixed(2);
 
-    card.append(title, amount, balance);
+    card.append(title, info, balance);
+
+    const amountInput = document.createElement('input');
+    amountInput.type = 'number';
+    amountInput.min = '0.01';
+    amountInput.max = due.toFixed(2);
+    amountInput.step = '0.01';
+    amountInput.placeholder = 'Lacagta ($)';
+    amountInput.style.cssText = 'display:block;width:100%;padding:10px;margin-top:12px';
+
+    const refInput = document.createElement('input');
+    refInput.type = 'text';
+    refInput.placeholder = 'Tixraaca ZAAD / eDahab';
+    refInput.style.cssText = 'display:block;width:100%;padding:10px;margin-top:8px';
+
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.textContent = 'Diiwaangeli lacag-bixin (Sugaysa)';
+    saveBtn.disabled = due <= 0;
+
+    saveBtn.onclick = async () => {
+      const value = Number(amountInput.value);
+
+      if (!Number.isFinite(value) || value <= 0 || value > due + 0.000001) {
+        alert('Geli lacag sax ah oo aan ka badnayn $' + due.toFixed(2));
+        return;
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Waa la kaydinayaa...';
+
+      const { error } = await supabase
+        .from('seller_payouts')
+        .insert({
+          seller_id: seller.id,
+          amount: Number(value.toFixed(2)),
+          status: 'pending',
+          payment_reference: refInput.value.trim() || null
+        });
+
+      if (error) {
+        alert('Khalad: ' + error.message);
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Diiwaangeli lacag-bixin (Sugaysa)';
+        return;
+      }
+
+      alert('Lacag-bixinta waa la diiwaangeliyey. Waxay ku jirtaa Sugaysa.');
+      await loadAdminPayouts();
+    };
+
+    card.append(amountInput, refInput, saveBtn);
+
+    const history = document.createElement('div');
+    const historyTitle = document.createElement('h5');
+    historyTitle.textContent = 'Taariikhda lacag-bixinta';
+    history.append(historyTitle);
+
+    sellerPayouts.forEach(payout => {
+      const row = document.createElement('div');
+      row.style.cssText = 'border-top:1px solid #ddd;padding:10px 0';
+
+      const detail = document.createElement('p');
+      detail.textContent =
+        '$' + Number(payout.amount).toFixed(2) +
+        ' — ' + (payout.status === 'paid' ? 'La bixiyey' : 'Sugaysa') +
+        (payout.payment_reference ? ' — ' + payout.payment_reference : '');
+
+      row.append(detail);
+
+      if (payout.status === 'pending') {
+        const paidBtn = document.createElement('button');
+        paidBtn.type = 'button';
+        paidBtn.textContent = 'Calaamadee: La bixiyey';
+
+        paidBtn.onclick = async () => {
+          if (!confirm('Ma hubtaa in lacagta dhab ahaan seller-ka loo diray?')) return;
+
+          paidBtn.disabled = true;
+
+          const { error } = await supabase
+            .from('seller_payouts')
+            .update({
+              status: 'paid',
+              paid_at: new Date().toISOString()
+            })
+            .eq('id', payout.id)
+            .eq('status', 'pending');
+
+          if (error) {
+            alert('Khalad: ' + error.message);
+            paidBtn.disabled = false;
+            return;
+          }
+
+          await loadAdminPayouts();
+        };
+
+        row.append(paidBtn);
+      }
+
+      history.append(row);
+    });
+
+    card.append(history);
     list.append(card);
   });
 
