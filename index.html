@@ -1078,6 +1078,98 @@ document.getElementById('productModal').onclick = (event) => {
     document.getElementById('productModal').style.display = 'none';
   }
 };
+  // ADMIN PAYOUT MANAGEMENT
+async function loadAdminPayouts() {
+  if (!isAdmin) return;
+
+  const list = document.getElementById('adminPayoutsList');
+  list.textContent = 'Lacagaha waa la soo rarayaa...';
+
+  const { data: sellers, error: sellersError } = await supabase
+    .from('sellers')
+    .select('id, store_name, owner_name, status')
+    .eq('status', 'approved');
+
+  if (sellersError) {
+    list.textContent = 'Khalad sellers: ' + sellersError.message;
+    return;
+  }
+
+  const { data: items, error: itemsError } = await supabase
+    .from('order_items')
+    .select('seller_id, order_id, quantity, unit_price, commission_amount');
+
+  if (itemsError) {
+    list.textContent = 'Khalad iibka: ' + itemsError.message;
+    return;
+  }
+
+  const { data: orders, error: ordersError } = await supabase
+    .from('orders')
+    .select('id, status');
+
+  if (ordersError) {
+    list.textContent = 'Khalad dalabyada: ' + ordersError.message;
+    return;
+  }
+
+  const { data: payouts, error: payoutsError } = await supabase
+    .from('seller_payouts')
+    .select('seller_id, amount, status');
+
+  if (payoutsError) {
+    list.textContent = 'Khalad lacag-bixinta: ' + payoutsError.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  sellers.forEach(seller => {
+    const delivered = (items || []).filter(item =>
+      item.seller_id === seller.id &&
+      orders.some(order =>
+        order.id === item.order_id && order.status === 'delivered'
+      ) &&
+      item.commission_amount != null
+    );
+
+    const earned = delivered.reduce((sum, item) =>
+      sum + Number(item.unit_price) * Number(item.quantity)
+      - Number(item.commission_amount), 0
+    );
+
+    const alreadyPaid = (payouts || [])
+      .filter(p => p.seller_id === seller.id)
+      .reduce((sum, p) => sum + Number(p.amount), 0);
+
+    const due = Math.max(0, earned - alreadyPaid);
+
+    const card = document.createElement('div');
+    card.style.cssText =
+      'border:1px solid #ddd;border-radius:10px;padding:14px;margin:12px 0';
+
+    const title = document.createElement('h4');
+    title.textContent = seller.store_name || seller.owner_name || 'Dukaan';
+
+    const amount = document.createElement('p');
+    amount.textContent =
+      'Lacagta la kasbaday: $' + earned.toFixed(2) +
+      ' | Hore loo diiwaangeliyey: $' + alreadyPaid.toFixed(2);
+
+    const balance = document.createElement('strong');
+    balance.textContent = 'Lacagta weli lagu leeyahay: $' + due.toFixed(2);
+
+    card.append(title, amount, balance);
+    list.append(card);
+  });
+
+  if (!sellers || sellers.length === 0) {
+    list.textContent = 'Weli ma jiro dukaan la ansixiyey.';
+  }
+}
+
+document.getElementById('refreshPayoutsBtn').onclick =
+  loadAdminPayouts;
   async function loadSellerApplications(){
   if(!isAdmin) return;
 
