@@ -226,6 +226,117 @@ button {
     min-width: 75px;
   }
 }
+    
+/* FAA'IZ SELLER DASHBOARD - MATCH ADMIN DESIGN */
+
+body {
+  background: #f1f6fc;
+  color: #24364b;
+}
+
+header {
+  background: linear-gradient(120deg, #073b78, #0878d1);
+  color: white;
+  padding: 25px 20px;
+  box-shadow: 0 4px 16px rgba(7, 59, 120, .18);
+}
+
+header h2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+main {
+  max-width: 1150px;
+  margin: 28px auto;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #dbe5f0;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 23px;
+  box-shadow: 0 6px 22px rgba(15, 40, 80, .08);
+}
+
+.card h3 {
+  background: #0878d1;
+  color: white;
+  padding: 14px 16px;
+  margin: -20px -20px 20px;
+  border-radius: 17px 17px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.stats {
+  gap: 14px;
+}
+
+.stat {
+  background: #eaf4ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 20px 12px;
+}
+
+.stat strong {
+  color: #0878d1;
+  font-size: 26px;
+}
+
+.product {
+  background: #fff;
+  border: 1px solid #dbe5f0;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 15px rgba(15, 40, 80, .06);
+}
+
+.product h4 {
+  color: #075da8;
+  font-size: 17px;
+}
+
+.product p {
+  color: #334155;
+  line-height: 1.7;
+}
+
+button {
+  background: #0878d1;
+  color: white;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-weight: 700;
+}
+
+button.secondary { background: #174477; }
+button.success { background: #087443; }
+button.danger { background: #dc3545; }
+
+input, select, textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.message {
+  background: #eaf4ff;
+  border: 1px solid #bfdbfe;
+  color: #174477;
+  border-radius: 12px;
+  line-height: 1.7;
+}
+
+@media(max-width:550px) {
+  main { padding: 0 11px; margin-top: 16px; }
+  .card { padding: 16px; }
+  .card h3 { margin: -16px -16px 17px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+}
+
 
   </style>
 </head>
