@@ -610,9 +610,7 @@ async function loadProducts() {
 
   const { data: orders, error: ordersError } = await supabase
     .from('orders')
-    .select('id, order_number, customer_name, customer_phone, delivery_address, status, created_at')
-    .in('id', orderIds);
-
+    ..select('id, order_number, customer_name, customer_phone, delivery_address, payment_method, status, created_at')
   if (ordersError) {
     list.textContent = 'Cilad xogta dalabka: ' + ordersError.message;
     return;
