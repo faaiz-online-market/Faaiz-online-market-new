@@ -637,6 +637,7 @@ async function loadProducts() {
         <p><strong>Macmiilka:</strong> ${escapeHTML(order.customer_name || '')}</p>
         <p><strong>Telefoon:</strong> ${escapeHTML(order.customer_phone || '')}</p>
         <p><strong>Goobta gaadhsiinta:</strong> ${escapeHTML(order.delivery_address || '')}</p>
+        <p><strong>Habka lacag-bixinta:</strong> ${escapeHTML(order.payment_method || 'Lama dooran')}</p>
         <p><strong>Xaaladda:</strong> ${escapeHTML(order.status || 'Pending')}</p>
         <p class="muted">${order.created_at ? new Date(order.created_at).toLocaleString() : ''}</p>
       </div>`;
