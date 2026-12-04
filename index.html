@@ -1157,7 +1157,7 @@ card.onclick = () => {
   const img=document.createElement('img');
   img.src=p.image_url;
   img.alt=p.name;
-  img.loading='lazy';
+  img.loading='eager';
   img.decoding='async';
   photo.appendChild(img);
 }else{
