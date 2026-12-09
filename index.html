@@ -1158,56 +1158,101 @@ footer a {
     min-height: 310px;
   }
 }
-    /* FAA'IZ - BIGGER PRODUCT DETAILS POPUP */
+    /* FAA'IZ - PREMIUM LARGE PRODUCT POPUP */
+
 .product-modal {
-  padding: 12px !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 15px !important;
+  background: rgba(0, 0, 0, 0.82) !important;
+  overflow-y: auto !important;
 }
 
 .product-modal-content {
+  position: relative !important;
   width: 100% !important;
-  max-width: 650px !important;
-  max-height: 94vh !important;
+  max-width: 720px !important;
+  max-height: 95vh !important;
   overflow-y: auto !important;
-  padding: 20px !important;
+  margin: auto !important;
+  padding: 22px !important;
+  background: #ffffff !important;
+  border: 2px solid #c8a45d !important;
+  border-radius: 22px !important;
+  box-shadow: 0 15px 50px rgba(0,0,0,.35) !important;
 }
 
 .product-modal-content img {
+  display: block !important;
   width: 100% !important;
-  height: 420px !important;
-  max-height: 55vh !important;
+  height: 480px !important;
+  max-height: 60vh !important;
   object-fit: contain !important;
-  padding: 8px !important;
+  padding: 10px !important;
   background: #f7f7f5 !important;
+  border-radius: 16px !important;
 }
 
 .modal-details {
-  padding: 16px 8px !important;
+  padding: 20px 8px 8px !important;
 }
 
 .modal-details h2 {
-  font-size: 23px !important;
+  font-size: 26px !important;
+  color: #9a742f !important;
+  margin-bottom: 12px !important;
 }
 
 .modal-details p {
-  font-size: 16px !important;
+  font-size: 17px !important;
+  line-height: 1.7 !important;
+}
+
+.modal-close {
+  width: 42px !important;
+  height: 42px !important;
+  font-size: 27px !important;
+  border-radius: 50% !important;
+  background: #111111 !important;
+  color: #e5ca8b !important;
+}
+
+.product-modal .order {
+  width: 100% !important;
+  padding: 15px !important;
+  font-size: 17px !important;
 }
 
 @media (max-width: 600px) {
+  .product-modal {
+    padding: 10px !important;
+  }
+
   .product-modal-content {
+    width: 100% !important;
     max-width: 100% !important;
+    max-height: 96vh !important;
     padding: 12px !important;
+    border-radius: 16px !important;
   }
 
   .product-modal-content img {
-    height: 340px !important;
-    max-height: 48vh !important;
+    height: 380px !important;
+    max-height: 52vh !important;
   }
 
   .modal-details h2 {
-    font-size: 20px !important;
+    font-size: 21px !important;
+  }
+
+  .modal-details p {
+    font-size: 15px !important;
   }
 }
-
 </style>
 </head>
 <body>
