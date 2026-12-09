@@ -1126,6 +1126,39 @@ footer a {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
     }
+    
+/* FAA'IZ - BIGGER PRODUCT PHOTOS */
+#products .card .photo {
+  height: 280px !important;
+  min-height: 280px;
+  padding: 0 !important;
+  overflow: hidden;
+  background: #f7f7f5;
+}
+
+#products .card .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  padding: 4px !important;
+  display: block;
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  #products .card .photo {
+    height: 230px !important;
+    min-height: 230px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #products .card .photo {
+    height: 310px !important;
+    min-height: 310px;
+  }
+}
+
 </style>
 </head>
 <body>
