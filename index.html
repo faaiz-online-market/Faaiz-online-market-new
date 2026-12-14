@@ -1576,12 +1576,53 @@ border-radius:9px;font-weight:700;text-decoration:none">
     const el=document.getElementById('loginMessage'); el.textContent=message;
     el.style.color=error?'#b42318':'#237a3b';
   }
-  function renderCategories(){
-    cats.innerHTML='';
-    ['Dhammaan',...new Set(products.map(p=>p.category).filter(Boolean))].forEach(c=>{
-      const b=document.createElement('button'); b.className='chip'+(selected===c?' active':'');
-      b.textContent=c; b.onclick=()=>{selected=c;renderCategories();renderProducts();}; cats.appendChild(b);
-    });
+  
+function renderCategories(){
+  cats.innerHTML = '';
+
+  const categoryImages = {
+    'dhammaan': 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600',
+    'electronics': 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600',
+    'audio': 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600',
+    'mobile accessories': 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=600',
+    'computers': 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600',
+    'gaming': 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600',
+    'smart devices': 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600',
+    'home appliances': 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600'
+  };
+
+  const categories = [
+    'Dhammaan',
+    ...new Set(products.map(p => p.category).filter(Boolean))
+  ];
+
+  categories.forEach(category => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'category-card' +
+      (selected === category ? ' active' : '');
+
+    const image = document.createElement('img');
+    image.src = categoryImages[category.toLowerCase()] ||
+      categoryImages['electronics'];
+    image.alt = category;
+    image.loading = 'lazy';
+
+    const name = document.createElement('span');
+    name.textContent = category;
+
+    card.append(image, name);
+
+    card.onclick = () => {
+      selected = category;
+      renderCategories();
+      renderProducts();
+    };
+
+    cats.appendChild(card);
+  });
+}
+
   }
   
   // CART DATA
