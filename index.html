@@ -1580,16 +1580,16 @@ border-radius:9px;font-weight:700;text-decoration:none">
 function renderCategories(){
   cats.innerHTML = '';
 
-  const categoryImages = {
-    'dhammaan': 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600',
-    'electronics': 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600',
-    'audio': 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600',
-    'mobile accessories': 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=600',
-    'computers': 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600',
-    'gaming': 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600',
-    'smart devices': 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600',
-    'home appliances': 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600'
-  };
+  const categoryIcons = [
+    { match: 'dhammaan', icon: '🛍️' },
+    { match: 'electronics', icon: '📱' },
+    { match: 'mobile', icon: '🔌' },
+    { match: 'audio', icon: '🎧' },
+    { match: 'computer', icon: '💻' },
+    { match: 'gaming', icon: '🎮' },
+    { match: 'smart', icon: '⌚' },
+    { match: 'home', icon: '🏠' }
+  ];
 
   const categories = [
     'Dhammaan',
@@ -1602,16 +1602,20 @@ function renderCategories(){
     card.className = 'category-card' +
       (selected === category ? ' active' : '');
 
-    const image = document.createElement('img');
-    image.src = categoryImages[category.toLowerCase()] ||
-      categoryImages['electronics'];
-    image.alt = category;
-    image.loading = 'lazy';
+    const key = category.toLowerCase();
+    const match = categoryIcons.find(item =>
+      key.includes(item.match)
+    );
+
+    const icon = document.createElement('span');
+    icon.className = 'category-icon';
+    icon.textContent = match ? match.icon : '📦';
 
     const name = document.createElement('span');
+    name.className = 'category-name';
     name.textContent = category;
 
-    card.append(image, name);
+    card.append(icon, name);
 
     card.onclick = () => {
       selected = category;
