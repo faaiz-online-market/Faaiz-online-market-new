@@ -1274,73 +1274,74 @@ footer a {
   }
 }
     
-/* FAA'IZ PREMIUM CATEGORY IMAGE CARDS */
+/* FAA'IZ MODERN ICON CATEGORIES */
 #categories {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin: 22px 0 28px;
+  gap: 12px;
+  margin: 20px 0 28px;
 }
 
 #categories .category-card {
-  position: relative;
-  height: 145px;
-  padding: 0;
-  overflow: hidden;
-  border: 2px solid transparent;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 6px;
+  border: 1px solid #e8e8e8;
   border-radius: 17px;
-  background: #111;
+  background: #fff;
   cursor: pointer;
-  box-shadow: 0 5px 16px rgba(0,0,0,.10);
-  transition: .25s ease;
 }
 
-#categories .category-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .35s ease;
+#categories .category-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #f5f2e9;
+  font-size: 27px;
 }
 
-#categories .category-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top, rgba(0,0,0,.85), transparent 75%
-  );
-}
-
-#categories .category-card span {
-  position: absolute;
-  z-index: 2;
-  bottom: 13px;
-  left: 10px;
-  right: 10px;
-  color: white;
-  font-size: 14px;
-  font-weight: 800;
-  text-align: left;
+#categories .category-name {
+  color: #222;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
 }
 
 #categories .category-card.active {
-  border-color: #c8a45d;
-  box-shadow: 0 0 0 2px #c8a45d55;
+  border: 2px solid #c8a45d;
+  background: #fffaf0;
 }
 
-#categories .category-card:hover img {
-  transform: scale(1.08);
+#categories .category-card.active .category-name {
+  color: #a47c32;
 }
 
 @media(max-width:650px) {
   #categories {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
   }
 
   #categories .category-card {
-    height: 125px;
+    min-height: 100px;
+    padding: 10px 3px;
+  }
+
+  #categories .category-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 23px;
+  }
+
+  #categories .category-name {
+    font-size: 10px;
   }
 }
 
