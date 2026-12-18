@@ -1619,9 +1619,15 @@ function renderCategories(){
       key.includes(item.match)
     );
 
+        const savedCategory = products.find(
+      p => p.category === category && p.category_icon
+    );
+
     const icon = document.createElement('span');
     icon.className = 'category-icon';
-    icon.textContent = match ? match.icon : '📦';
+    icon.textContent = category === 'Dhammaan'
+      ? '🛍️'
+      : (savedCategory?.category_icon || (match ? match.icon : '📦'));
 
     const name = document.createElement('span');
     name.className = 'category-name';
