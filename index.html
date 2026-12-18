@@ -2228,6 +2228,7 @@ document.getElementById('refreshSellerApplications').onclick =
   editingId=p.id;
   document.getElementById('pName').value=p.name;
   document.getElementById('pCategory').value=p.category||'Electronics';
+          document.getElementById('pCategoryIcon').value=p.category_icon||'📦';
   document.getElementById('pPrice').value=(p.price===null||p.price===undefined?'':p.price);
   document.getElementById('pCommission').value=p.commission_rate||7;
   document.getElementById('pDescription').value=p.description||'';
