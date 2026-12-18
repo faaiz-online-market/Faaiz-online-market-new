@@ -2538,6 +2538,7 @@ document.getElementById('cartClose').onclick = () => {
     const item = {
   name: document.getElementById('pName').value.trim(),
   category: document.getElementById('pCategory').value.trim(),
+        category_icon: document.getElementById('pCategoryIcon').value,
   price: rawPrice === '' ? null : Number(rawPrice),
   commission_rate: Number(document.getElementById('pCommission').value),
   description: document.getElementById('pDescription').value.trim()
