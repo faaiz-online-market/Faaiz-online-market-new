@@ -2538,7 +2538,7 @@ document.getElementById('cartClose').onclick = () => {
   };
   document.getElementById('adminLogout').onclick=async()=>{await supabase.auth.signOut();await updateAdminState();};
 
-  document.getElementById('newProductBtn').onclick=()=>{productForm.reset();editingId=null;document.getElementById('pCategory').value='Electronics';document.getElementById('saveProduct').textContent='Add Product';productForm.scrollIntoView({behavior:'smooth'});};
+  document.getElementById('newProductBtn').onclick=()=>{productForm.reset();editingId=null;document.getElementById('pCategory').value='Electronics';document.getElementById('pCategoryIcon').value='📱';document.getElementById('saveProduct').textContent='Add Product';productForm.scrollIntoView({behavior:'smooth'});};
   document.getElementById('refreshProductsBtn').onclick=loadProducts;
 
   // Updated save handler: checks Supabase result and preserves the old image if no new file is selected.
