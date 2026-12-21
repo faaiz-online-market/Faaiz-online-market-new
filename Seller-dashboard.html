@@ -778,6 +778,7 @@ function editProduct(id) {
   editingImageUrl = p.image_url || null;
   $('productName').value = p.name || '';
   $('productCategory').value = p.category || '';
+  $('productCategoryIcon').value = p.category_icon || '📦';
   $('productPrice').value = p.price ?? '';
   $('productImage').value = '';
   $('productDescription').value = p.description || '';
