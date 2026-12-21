@@ -824,6 +824,7 @@ $('productForm').addEventListener('submit', async event => {
   const productData = {
     name: $('productName').value.trim(),
     category: $('productCategory').value.trim(),
+    category_icon: $('productCategoryIcon').value,
     price: Number($('productPrice').value),
     image_url: editingImageUrl,
     description: $('productDescription').value.trim(),
