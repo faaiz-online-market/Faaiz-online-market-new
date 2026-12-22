@@ -813,6 +813,31 @@ function editProduct(id) {
   $('cancelEditBtn').classList.remove('hidden');
   $('productFormCard').scrollIntoView({ behavior: 'smooth' });
 }
+  const categoryIconsMap = {
+  'Electronics': '📱',
+  'Audio': '🎧',
+  'Computers': '💻',
+  'Cosmetics': '💄',
+  "Women's Clothing": '👗',
+  "Men's Clothing": '👔',
+  'Kids & Baby': '👶',
+  'Jewelry': '💍',
+  'Furniture': '🛋️',
+  'Sports': '🏋️',
+  'Accessories': '🧩',
+  'Bags': '👜',
+  'Perfume': '🧴',
+  'Shoes': '👞',
+  "Women's Shoes": '👠',
+  'Watches': '⌚',
+  'Home': '🏠',
+  'Other': '📦'
+};
+
+$('productCategory').addEventListener('change', () => {
+  $('productCategoryIcon').value =
+    categoryIconsMap[$('productCategory').value] || '📦';
+});
 
 $('productImage').addEventListener('change', () => {
   const file = $('productImage').files[0];
