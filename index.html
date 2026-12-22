@@ -6,10 +6,14 @@
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "62f83d62-d7f3-4edb-862f-ab8e3045b5c1"
-    });
+  await OneSignal.init({
+    appId: "62f83d62-d7f3-4edb-862f-ab8e3045b5c1",
+    serviceWorkerPath: "/Faaiz-online-market-new/OneSignalSDKWorker.js",
+    serviceWorkerParam: {
+      scope: "/Faaiz-online-market-new/"
+    }
   });
+});
 </script>
 
   <meta charset="utf-8">
