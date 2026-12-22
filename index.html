@@ -2557,6 +2557,31 @@ document.getElementById('cartClose').onclick = () => {
     showMessage('Waad gashay maamulka.');await updateAdminState();
   };
   document.getElementById('adminLogout').onclick=async()=>{await supabase.auth.signOut();await updateAdminState();};
+  const adminCategoryIcons = {
+  'Electronics': '📱',
+  'Audio': '🎧',
+  'Computers': '💻',
+  'Cosmetics': '💄',
+  "Women's Clothing": '👗',
+  "Men's Clothing": '👔',
+  'Kids & Baby': '👶',
+  'Jewelry': '💍',
+  'Furniture': '🛋️',
+  'Sports': '🏋️',
+  'Accessories': '🧩',
+  'Bags': '👜',
+  'Perfume': '🧴',
+  'Shoes': '👞',
+  "Women's Shoes": '👠',
+  'Watches': '⌚',
+  'Home': '🏠',
+  'Other': '📦'
+};
+
+document.getElementById('pCategory').addEventListener('change', () => {
+  document.getElementById('pCategoryIcon').value =
+    adminCategoryIcons[document.getElementById('pCategory').value] || '📦';
+});
 
   document.getElementById('newProductBtn').onclick=()=>{productForm.reset();editingId=null;document.getElementById('pCategory').value='Electronics';document.getElementById('pCategoryIcon').value='📱';document.getElementById('saveProduct').textContent='Add Product';productForm.scrollIntoView({behavior:'smooth'});};
   document.getElementById('refreshProductsBtn').onclick=loadProducts;
