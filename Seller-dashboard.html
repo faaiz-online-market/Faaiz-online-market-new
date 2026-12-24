@@ -586,6 +586,14 @@ async function loadSeller() {
     message('loginMessage', 'Akoonkan weli laguma xidhin diiwaanka seller-ka. La xidhiidh maamulka.');
     return;
   }
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+window.OneSignalDeferred.push(async function(OneSignal) {
+  try {
+    await OneSignal.login(user.id);
+  } catch (error) {
+    console.error('OneSignal Seller linking error:', error);
+  }
+});
 
   currentSeller = seller;
   $('loginSection').classList.add('hidden');
