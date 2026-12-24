@@ -1011,12 +1011,7 @@ $('logoutBtn').addEventListener('click', async () => {
   $('loginSection').classList.remove('hidden');
   $('loginPassword').value = '';
 });
-  await supabase.auth.signOut();
-  currentSeller = null;
-  $('dashboardSection').classList.add('hidden');
-  $('loginSection').classList.remove('hidden');
-  $('loginPassword').value = '';
-});
+  
 
 await loadSeller();
 supabase.auth.onAuthStateChange(() => setTimeout(loadSeller, 0));
