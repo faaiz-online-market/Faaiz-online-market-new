@@ -2593,7 +2593,19 @@ document.getElementById('cartClose').onclick = () => {
     if(error){showMessage('Gelitaanku wuu fashilmay: '+error.message,true);return;}
     showMessage('Waad gashay maamulka.');await updateAdminState();
   };
-  document.getElementById('adminLogout').onclick=async()=>{await supabase.auth.signOut();await updateAdminState();};
+  document.getElementById('adminLogout').onclick=async()=>{
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function(OneSignal) {
+    try {
+      await OneSignal.logout();
+    } catch (error) {
+      console.error('OneSignal logout error:', error);
+    }
+  });
+
+  await supabase.auth.signOut();
+  await updateAdminState();
+};
   const adminCategoryIcons = {
   'Electronics': '📱',
   'Audio': '🎧',
