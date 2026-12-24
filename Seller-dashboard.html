@@ -996,6 +996,21 @@ $('loginBtn').addEventListener('click', async () => {
 });
 
 $('logoutBtn').addEventListener('click', async () => {
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function(OneSignal) {
+    try {
+      await OneSignal.logout();
+    } catch (error) {
+      console.error('OneSignal Seller logout error:', error);
+    }
+  });
+
+  await supabase.auth.signOut();
+  currentSeller = null;
+  $('dashboardSection').classList.add('hidden');
+  $('loginSection').classList.remove('hidden');
+  $('loginPassword').value = '';
+});
   await supabase.auth.signOut();
   currentSeller = null;
   $('dashboardSection').classList.add('hidden');
