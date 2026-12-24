@@ -2554,6 +2554,14 @@ document.getElementById('refreshOrdersBtn').onclick = loadAdminOrders;
 
   if(isAdmin){
     showMessage('Waad gashay maamulka.');
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async function(OneSignal) {
+      try {
+        await OneSignal.login(user.id);
+      } catch (error) {
+        console.error('OneSignal Admin linking error:', error);
+      }
+    });
     refreshAdminList();
     loadSellerApplications();
   } else {
