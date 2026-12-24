@@ -397,6 +397,19 @@ input, select, textarea {
 
 
   </style>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "62f83d62-d7f3-4edb-862f-ab8e3045b5c1",
+      serviceWorkerPath: "/Faaiz-online-market-new/OneSignalSDKWorker.js",
+      serviceWorkerParam: {
+        scope: "/Faaiz-online-market-new/"
+      }
+    });
+  });
+</script>
 </head>
 <body>
 <header>
