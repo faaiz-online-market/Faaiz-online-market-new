@@ -2554,6 +2554,20 @@ document.getElementById('refreshOrdersBtn').onclick = loadAdminOrders;
 
   if(isAdmin){
     showMessage('Waad gashay maamulka.');
+    const { data, error } = await supabase.functions.invoke(
+  'Faaiz-notification-',
+  {
+    body: {}
+  }
+);
+
+console.log('FAAIZ NOTIFICATION TEST:', { data, error });
+
+if (error) {
+  alert('Notification Error: ' + error.message);
+} else {
+  alert('Notification Response: ' + JSON.stringify(data));
+}
         window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.OneSignalDeferred.push(async function(OneSignal) {
       try {
